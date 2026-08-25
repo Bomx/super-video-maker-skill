@@ -636,7 +636,18 @@ Use OpenAI image generation/editing for:
 - **b-roll fallback when Seedance is throttled or out of credit** (generate a still and animate with FFmpeg Ken Burns).
 
 The package should route image work through `tools/image_provider.py` so future
-model names and endpoint details can change without rewriting the skill.
+model names and endpoint details can change without rewriting the skill. OpenAI
+remains the default. For generated stills, Atlas Cloud is available as an
+explicit opt-in:
+
+```bash
+ATLASCLOUD_API_KEY=... python3 tools/image_provider.py generate \
+  --provider atlas --prompt "documentary product still" \
+  --size 2048x1152 --quality high --output-format png
+```
+
+Atlas generation submits one asynchronous POST and polls the prediction with
+bounded GET retries. Image editing continues to use the OpenAI provider.
 
 ### UGC fictional creator reference workflow
 

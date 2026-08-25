@@ -5,7 +5,7 @@
 
 ---
 
-> **An end-to-end AI video production skill for agentic coding frameworks.** Give your Cursor, Claude Code, or other shell-capable AI agent a video idea, source link, product flow, screen recording, or script, and this skill teaches the agent how to turn it into a polished video using HeyGen avatars, screen recordings, AI b-roll, OpenAI image generation, Remotion, HyperFrames, FFmpeg, captions, music, and quality-control loops.
+> **An end-to-end AI video production skill for agentic coding frameworks.** Give your Cursor, Claude Code, or other shell-capable AI agent a video idea, source link, product flow, screen recording, or script, and this skill teaches the agent how to turn it into a polished video using HeyGen avatars, screen recordings, AI b-roll, OpenAI or Atlas Cloud image generation, Remotion, HyperFrames, FFmpeg, captions, music, and quality-control loops.
 
 This repo is designed to be dropped into an AI agent project as a reusable skill. It includes the actual instruction file (`SKILL.md`), deep production references, workflow examples, FFmpeg recipes, Python tools, and starter Remotion/HyperFrames templates.
 
@@ -142,6 +142,7 @@ HEYGEN_API_KEY=
 HEYGEN_AVATAR_ID=
 HEYGEN_VOICE_ID=
 OPENAI_API_KEY=
+ATLASCLOUD_API_KEY=
 REPLICATE_API_TOKEN=
 ELEVENLABS_API_KEY=
 ```
@@ -160,7 +161,8 @@ ANTHROPIC_API_KEY=
 Provider notes:
 
 - **HeyGen** renders avatar video. `HEYGEN_AVATAR_ID` and `HEYGEN_VOICE_ID` are separate values.
-- **OpenAI** is used for image generation/editing and Whisper transcription.
+- **OpenAI** remains the default for image generation/editing and Whisper transcription.
+- **Atlas Cloud** is an optional image-generation provider. Set `ATLASCLOUD_API_KEY` and pass `--provider atlas` to `tools/image_provider.py generate`; generation POSTs are submitted once and results are polled asynchronously.
 - **fal.ai** runs Seedance 2.5 b-roll. **Replicate** is a legacy Seedance 2.0 fallback.
 - **ElevenLabs** can generate voiceover or music.
 - **AWS S3** is only needed if you use upload helpers in the demo composer.
